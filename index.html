@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Drawing Tool</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #drawingCanvas {
+            width: 600px;
+            height: 400px;
+            border: 1px solid #000;
+            background-color: #fff;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>SVG Drawing Tool</h1>
+        <svg id="drawingCanvas"></svg>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const drawingCanvas = document.getElementById('drawingCanvas');
+            let isDrawing = false;
+            let path;
+
+            // Start drawing when the mouse is pressed down
+            drawingCanvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                // Get the coordinates relative to the SVG canvas
+                const x = e.offsetX;
+                const y = e.offsetY;
+
+                // Create a new path element
+                path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('stroke', 'blue');
+                path.setAttribute('stroke-width', '2');
+                path.setAttribute('fill', 'none');
+                path.setAttribute('d', `M${x},${y}`); // Move to the starting point
+
+                drawingCanvas.appendChild(path);
+            });
+
+            // Draw as the mouse moves
+            drawingCanvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+
+                // Get the current coordinates
+                const x = e.offsetX;
+                const y = e.offsetY;
+
+                // Append a line-to command to the path's 'd' attribute
+                const dAttribute = path.getAttribute('d');
+                path.setAttribute('d', `${dAttribute} L${x},${y}`);
+            });
+
+            // Stop drawing when the mouse button is released
+            drawingCanvas.addEventListener('mouseup', () => {
+                isDrawing = false;
+            });
+
+            // Stop drawing if the mouse leaves the canvas area
+            drawingCanvas.addEventListener('mouseleave', () => {
+                isDrawing = false;
+            });
+        });
+    </script>
+</body>
+</html>
